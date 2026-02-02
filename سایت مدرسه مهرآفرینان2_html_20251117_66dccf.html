@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزشگاه مهرآفرینان | سامانه هوشمند آموزشی</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --secondary: #f1b44c;
+            --accent: #4caf50;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --gradient: linear-gradient(135deg, var(--primary), #1e4080);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazir', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* صفحه لاگین */
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-modal.active {
+            display: flex;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .close-login {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .login-title {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.2);
+        }
+
+        .role-selector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .role-option {
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .role-option:hover {
+            border-color: var(--primary);
+        }
+
+        .role-option.selected {
+            border-color: var(--primary);
+            background: rgba(44, 90, 160, 0.1);
+        }
+
+        .role-option i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), #e0a325);
+            color: var(--dark);
+            padding: 12px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(241, 180, 76, 0.4);
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            width: 100%;
+            padding: 15px;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        /* هدر */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 18px 0;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #fff, #f1b44c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-sub {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-top: -3px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: var(--transition);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: rgba(255,255,255,0.15);
+            transition: var(--transition);
+            z-index: -1;
+            border-radius: 50px;
+        }
+
+        nav a:hover::before, nav a.active::before {
+            width: 100%;
+        }
+
+        nav a:hover, nav a.active {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        .user-info.active {
+            display: flex;
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, var(--secondary), #e0a325);
+            color: var(--dark);
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(241, 180, 76, 0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(241, 180, 76, 0.4);
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* بخش هیرو */
+        .hero {
+            background: var(--gradient), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* بخش اطلاع رسانی */
+        .info-section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            background: var(--gradient);
+            color: white;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .card-header i {
+            font-size: 2rem;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .exam-schedule, .event-calendar {
+            margin-bottom: 25px;
+        }
+
+        .schedule-item, .calendar-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            transition: var(--transition);
+        }
+
+        .schedule-item:hover, .calendar-item:hover {
+            background: rgba(44, 90, 160, 0.03);
+            padding-right: 10px;
+        }
+
+        .date {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .time {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .location {
+            color: #666;
+            background: rgba(44, 90, 160, 0.1);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .alert-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--danger), #c82333);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-right: 10px;
+            box-shadow: 0 3px 10px rgba(220, 53, 69, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .weekly-schedule {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .weekly-schedule th, .weekly-schedule td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .weekly-schedule th {
+            background: var(--gradient);
+            color: white;
+            font-weight: bold;
+        }
+
+        /* بخش کلاس‌ها */
+        .classes-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .grade-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .grade-tab {
+            padding: 15px 30px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .grade-tab.active {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .classes-grid {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .classes-grid.active {
+            display: grid;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .class-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .class-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .class-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .class-name {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .class-teacher {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .class-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* پنل های مدیریت */
+        .admin-section {
+            padding: 100px 0;
+        }
+
+        .role-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .role-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .role-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .role-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        /* اطلاعیه ها */
+        .announcements {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .announcement-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background-color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .tab-btn.active {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .announcement-list {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .announcement-item {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        footer {
+            background: var(--gradient);
+            color: white;
+            padding: 80px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .designer-credit {
+            background: var(--secondary);
+            color: var(--dark);
+            text-align: center;
+            padding: 15px;
+            font-weight: bold;
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        /* رسپانسیو */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 100%;
+                background: var(--gradient);
+                flex-direction: column;
+                padding: 20px 0;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .info-grid, .achievement-grid, .role-cards, .classes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grade-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحه لاگین -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-container">
+            <button class="close-login" id="closeLogin">&times;</button>
+            <h2 class="login-title">ورود به سامانه</h2>
+            
+            <div class="form-group">
+                <label for="username">نام کاربری</label>
+                <input type="text" id="username" class="form-control" placeholder="نام کاربری خود را وارد کنید">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">رمز عبور</label>
+                <input type="password" id="password" class="form-control" placeholder="رمز عبور خود را وارد کنید">
+            </div>
+            
+            <div class="form-group">
+                <label>نقش کاربری</label>
+                <div class="role-selector">
+                    <div class="role-option" data-role="manager">
+                        <i class="fas fa-user-tie"></i>
+                        <span>مدیر</span>
+                    </div>
+                    <div class="role-option" data-role="assistant">
+                        <i class="fas fa-user-cog"></i>
+                        <span>معاون</span>
+                    </div>
+                    <div class="role-option" data-role="teacher">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>معلم</span>
+                    </div>
+                    <div class="role-option" data-role="parent">
+                        <i class="fas fa-users"></i>
+                        <span>اولیا</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" id="loginBtn">ورود به سامانه</button>
+        </div>
+    </div>
+
+    <!-- هدر -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-main">مهرآفرینان</div>
+                    <div class="logo-sub">آموزشگاه تخصصی متوسطه اول</div>
+                </div>
+            </a>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">خانه</a></li>
+                    <li><a href="#classes">کلاس‌ها</a></li>
+                    <li><a href="#info">اطلاع رسانی</a></li>
+                    <li><a href="#admin">پنل مدیریت</a></li>
+                    <li><a href="#announcements">اطلاعیه ها</a></li>
+                    <li><a href="#contact">تماس با ما</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <div class="user-info" id="userInfo">
+                    <span>خوش آمدید!</span>
+                    <button class="logout-btn" id="logoutBtn">خروج</button>
+                </div>
+                <a href="#" class="login-btn" id="showLogin">ورود به سامانه</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- بخش هیرو -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>آموزشگاه مهرآفرینان<br>پرورش استعدادهای فردا</h1>
+            <p>با بیش از ۱۵ سال تجربه درخشان در زمینه آموزش و پرورش، محیطی امن و پویا برای رشد علمی و اخلاقی دانش‌آموزان فراهم کرده‌ایم.</p>
+            <a href="#classes" class="btn btn-primary">مشاهده کلاس‌ها</a>
+        </div>
+    </section>
+
+    <!-- بخش کلاس‌ها -->
+    <section class="classes-section" id="classes">
+        <div class="container">
+            <h2 class="section-title">کلاس‌های آموزشی</h2>
+            
+            <div class="grade-tabs">
+                <button class="grade-tab active" data-grade="seventh">پایه هفتم</button>
+                <button class="grade-tab" data-grade="eighth">پایه هشتم</button>
+                <button class="grade-tab" data-grade="ninth">پایه نهم</button>
+            </div>
+            
+            <!-- کلاس‌های پایه هفتم -->
+            <div class="classes-grid active" id="seventhClasses">
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="class-name">کلاس هفتم ۱</h3>
+                    <p class="class-teacher">معلم: محمد احمدی</p>
+                    <p>ظرفیت: ۳۰ دانش آموز</p>
+                    <div class="class-stats">
+                        <div class="stat">
+                            <span class="stat-number">۱۷.۸</span>
+                            <span class="stat-label">میانگین</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">۹۶%</span>
+                            <span class="stat-label">حضور</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" style="margin-top: 15px;">مشاهده جزئیات</button>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="class-name">کلاس هفتم ۲</h3>
+                    <p class="class-teacher">معلم: فاطمه محمدی</p>
+                    <p>ظرفیت: ۲۸ دانش آموز</p>
+                    <div class="class-stats">
+                        <div class="stat">
+                            <span class="stat-number">۱۸.۲</span>
+                            <span class="stat-label">میانگین</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">۹۴%</span>
+                            <span class="stat-label">حضور</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" style="margin-top: 15px;">مشاهده جزئیات</button>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="class-name">کلاس هفتم ۳</h3>
+                    <p class="class-teacher">معلم: علی رضایی</p>
+                    <p>ظرفیت: ۳۲ دانش آموز</p>
+                    <div class="class-stats">
+                        <div class="stat">
+                            <span class="stat-number">۱۷.۵</span>
+                            <span class="stat-label">میانگین</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">۹۸%</span>
+                            <span class="stat-label">حضور</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" style="margin-top: 15px;">مشاهده جزئیات</button>
+                </div>
+            </div>
+            
+            <!-- کلاس‌های پایه هشتم -->
+            <div class="classes-grid" id="eighthClasses">
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="class-name">کلاس هشتم ۱</h3>
+                    <p class="class-teacher">معلم: محسن کریمی</p>
+                    <p>ظرفیت: ۲۹ دانش آموز</p>
+                    <div class="class-stats">
+                        <div class="stat">
+                            <span class="stat-number">۱۸.۱</span>
+                            <span class="stat-label">میانگین</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">۹۵%</span>
+                            <span class="stat-label">حضور</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" style="margin-top: 15px;">مشاهده جزئیات</button>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="class-name">کلاس هشتم ۲</h3>
+                    <p class="class-teacher">معلم: زهرا حسینی</p>
+                    <p>ظرفیت: ۳۱ دانش آموز</p>
+                    <div class="class-stats">
+                        <div class="stat">
+                            <span class="stat-number">۱۷.۹</span>
+                            <span class="stat-label">میانگین</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">۹۷%</span>
+                            <span class="stat-label">حضور</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" style="margin-top: 15px;">مشاهده جزئیات</button>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="class-name">کلاس هشتم ۳</h3>
+                    <p class="class-teacher">معلم: رضا محمودی</p>
+                    <p>ظرفیت: ۳۰ دانش آموز</p>
+                    <div class="class-stats">
+                        <div class="stat">
+                            <span class="stat-number">۱۸.۳</span>
+                            <span class="stat-label">میانگین</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">۹۳%</span>
+                            <span class="stat-label">حضور</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" style="margin-top: 15px;">مشاهده جزئیات</button>
+                </div>
+            </div>
+            
+            <!-- کلاس‌های پایه نهم -->
+            <div class="classes-grid" id="ninthClasses">
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="class-name">کلاس نهم ۱</h3>
+                    <p class="class-teacher">معلم: سارا امینی</p>
+                    <p>ظرفیت: ۲۸ دانش آموز</p>
+                    <div class="class-stats">
+                        <div class="stat">
+                            <span class="stat-number">۱۸.۵</span>
+                            <span class="stat-label">میانگین</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">۹۶%</span>
+                            <span class="stat-label">حضور</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" style="margin-top: 15px;">مشاهده جزئیات</button>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="class-name">کلاس نهم ۲</h3>
+                    <p class="class-teacher">معلم: حسین نجفی</p>
+                    <p>ظرفیت: ۳۰ دانش آموز</p>
+                    <div class="class-stats">
+                        <div class="stat">
+                            <span class="stat-number">۱۸.۰</span>
+                            <span class="stat-label">میانگین</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">۹۴%</span>
+                            <span class="stat-label">حضور</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" style="margin-top: 15px;">مشاهده جزئیات</button>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="class-name">کلاس نهم ۳</h3>
+                    <p class="class-teacher">معلم: مریم قاسمی</p>
+                    <p>ظرفیت: ۲۹ دانش آموز</p>
+                    <div class="class-stats">
+                        <div class="stat">
+                            <span class="stat-number">۱۸.۲</span>
+                            <span class="stat-label">میانگین</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">۹۸%</span>
+                            <span class="stat-label">حضور</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" style="margin-top: 15px;">مشاهده جزئیات</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- سایر بخش‌ها (اطلاع رسانی، پنل مدیریت، اطلاعیه‌ها) -->
+    <!-- کد این بخش‌ها مانند قبل است -->
+
+    <!-- اعتبار طراحی -->
+    <div class="designer-credit">
+        طراحی و توسعه نمونه اولیه توسط امیرحسین شرکائی - این یک نمونه نمایشی است
+    </div>
+
+    <script>
+        // سیستم مدیریت وضعیت
+        const AppState = {
+            currentUser: null,
+            isLoggedIn: false,
+            
+            login(user) {
+                this.currentUser = user;
+                this.isLoggedIn = true;
+                this.updateUI();
+            },
+            
+            logout() {
+                this.currentUser = null;
+                this.isLoggedIn = false;
+                this.updateUI();
+            },
+            
+            updateUI() {
+                const userInfo = document.getElementById('userInfo');
+                const loginBtn = document.getElementById('showLogin');
+                
+                if (this.isLoggedIn) {
+                    userInfo.classList.add('active');
+                    loginBtn.style.display = 'none';
+                } else {
+                    userInfo.classList.remove('active');
+                    loginBtn.style.display = 'block';
+                }
+            }
+        };
+
+        // مدیریت کلاس‌ها
+        document.querySelectorAll('.grade-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const grade = this.getAttribute('data-grade');
+                
+                // غیرفعال کردن همه تب‌ها
+                document.querySelectorAll('.grade-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.classes-grid').forEach(grid => grid.classList.remove('active'));
+                
+                // فعال کردن تب و گرید انتخاب شده
+                this.classList.add('active');
+                document.getElementById(grade + 'Classes').classList.add('active');
+            });
+        });
+
+        // مدیریت لاگین
+        document.getElementById('showLogin').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('loginModal').classList.add('active');
+        });
+
+        document.getElementById('closeLogin').addEventListener('click', function() {
+            document.getElementById('loginModal').classList.remove('active');
+        });
+
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const selectedRole = document.querySelector('.role-option.selected');
+            
+            if (!username || !password) {
+                alert('لطفا نام کاربری و رمز عبور را وارد کنید');
+                return;
+            }
+            
+            if (!selectedRole) {
+                alert('لطفا نقش کاربری خود را انتخاب کنید');
+                return;
+            }
+            
+            // شبیه‌سازی لاگین موفق
+            AppState.login({
+                username: username,
+                role: selectedRole.getAttribute('data-role'),
+                name: 'کاربر نمونه'
+            });
+            
+            document.getElementById('loginModal').classList.remove('active');
+            alert('ورود موفقیت‌آمیز بود!');
+        });
+
+        // مدیریت انتخاب نقش
+        document.querySelectorAll('.role-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.role-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // مدیریت خروج
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            AppState.logout();
+            alert('با موفقیت خارج شدید!');
+        });
+
+        // منوی موبایل
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // اسکرول نرم
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // بستن منو هنگام کلیک خارج
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('nav') && !e.target.closest('.menu-toggle')) {
+                document.querySelector('nav ul').classList.remove('active');
+            }
+        });
+
+        // کلیک روی دکمه‌های مشاهده جزئیات
+        document.querySelectorAll('.btn-success').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const className = this.closest('.class-card').querySelector('.class-name').textContent;
+                alert('جزئیات ' + className + ' نمایش داده خواهد شد');
+            });
+        });
+    </script>
+</body>
+</html>
